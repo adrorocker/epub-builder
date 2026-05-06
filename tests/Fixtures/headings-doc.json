@@ -1,0 +1,37 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": { "level": 1 },
+      "content": [{ "type": "text", "text": "Part One" }]
+    },
+    {
+      "type": "paragraph",
+      "content": [{ "type": "text", "text": "Intro text." }]
+    },
+    {
+      "type": "heading",
+      "attrs": { "level": 2 },
+      "content": [{ "type": "text", "text": "Section A" }]
+    },
+    {
+      "type": "paragraph",
+      "content": [{ "type": "text", "text": "Section A body." }]
+    },
+    {
+      "type": "heading",
+      "attrs": { "level": 2 },
+      "content": [{ "type": "text", "text": "Section B" }]
+    },
+    {
+      "type": "heading",
+      "attrs": { "level": 3 },
+      "content": [{ "type": "text", "text": "Subsection B.1" }]
+    },
+    {
+      "type": "paragraph",
+      "content": [{ "type": "text", "text": "Subsection body." }]
+    }
+  ]
+}
