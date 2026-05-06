@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Epub\Builder\Renderers\Nodes;
+
+use Epub\Builder\Contracts\NodeHandlerInterface;
+
+final class TableCellNode implements NodeHandlerInterface
+{
+    public function render(array $node, callable $renderChildren): string
+    {
+        $attrs = $node['attrs'] ?? [];
+        $attrString = $this->buildCellAttrs($attrs);
+
+        /** @var array<int, array<string, mixed>> $children */
+        $children = $node['content'] ?? [];
+        return "<td{$attrString}>" . $renderChildren($children) . "</td>\n";
+    }
+
+    /**
+     * @param array<string, mixed> $attrs
+     */
+    private function buildCellAttrs(array $attrs): string
+    {
+        $out = '';
+        $colspan = (int) ($attrs['colspan'] ?? 0);
+        $rowspan = (int) ($attrs['rowspan'] ?? 0);
+        if ($colspan > 1) {
+            $out .= " colspan=\"{$colspan}\"";
+        }
+        if ($rowspan > 1) {
+            $out .= " rowspan=\"{$rowspan}\"";
+        }
+        return $out;
+    }
+}
