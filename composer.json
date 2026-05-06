@@ -3,6 +3,13 @@
   "description": "Convert Tiptap JSON to valid EPUB 3.3 files with an injectable renderer interface",
   "type": "library",
   "license": "MIT",
+  "authors": [
+    {
+        "name": "Adro Morelos",
+        "role": "Maintainer",
+        "homepage": "https://github.com/adrorocker"
+    }
+  ],
   "require": {
     "php": "^8.1",
     "ext-zip": "*",
