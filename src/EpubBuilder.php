@@ -254,4 +254,45 @@ final class EpubBuilder
         }
         return $this->renderer;
     }
+
+    /**
+     * Builds the EPUB and streams its bytes into the supplied writable
+     * resource (e.g. a file handle, php://output, a socket). The temp
+     * file used internally is deleted once streaming finishes, so the
+     * caller never has to manage a filesystem path.
+     *
+     * Returns the number of bytes written to $resource.
+     */
+    public function buildToStream($resource, int $chunkSize = 8192): int
+    {
+        if (!is_resource($resource)) {
+            throw new \InvalidArgumentException('buildToStream() requires a writable stream resource.');
+        }
+
+        $output = $this->build();
+        try {
+            return $output->streamTo($resource, $chunkSize);
+        } finally {
+            $output->delete();
+        }
+    }
+
+    /**
+     * Builds the EPUB and returns it as a binary string. Convenience
+     * for in-memory pipelines (S3 putObject, in-process attachments)
+     * that don't want a temp file lying around afterwards. The temp
+     * file is deleted once the bytes are loaded.
+     *
+     * Note: holds the full EPUB in memory. For large books prefer
+     * buildToStream().
+     */
+    public function buildToString(): string
+    {
+        $output = $this->build();
+        try {
+            return $output->getContents();
+        } finally {
+            $output->delete();
+        }
+    }
 }

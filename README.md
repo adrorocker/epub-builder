@@ -169,9 +169,33 @@ $output->delete();          // remove the file
 
 // HTTP response — Apache/nginx/PHP-FPM, framework-agnostic
 $output->download('book.epub');   // sets headers, streams, exit()
+
+// Chunked streaming — write into any resource
+$output->streamTo(STDOUT);                    // returns int bytes written
+foreach ($output->chunks(8192) as $chunk) {   // generator, no buffer
+    // ...
+}
 ```
 
 If you don't pass a path to `build()`, it writes to `sys_get_temp_dir()` with a random name.
+
+### Streaming without keeping a file
+
+When you don't want a file at all — e.g. you're piping the EPUB straight into an HTTP response or an S3 upload — use `buildToStream()` or `buildToString()`. They use a temp file internally and delete it once the bytes are out.
+
+```php
+// Write straight to the HTTP response body. Temp file is removed.
+header('Content-Type: application/epub+zip');
+header('Content-Disposition: attachment; filename="book.epub"');
+$out = fopen('php://output', 'wb');
+EpubBuilder::create()
+    ->setMetadata(fn($m) => $m->title('Book')->author('Author'))
+    ->addChapter('Chapter 1', $tiptapJson)
+    ->buildToStream($out);
+
+// Or load the bytes (small books, in-memory pipelines).
+$bytes = $builder->buildToString();
+```
 
 ### Laravel
 
@@ -192,6 +216,21 @@ public function downloadEpub(EpubBuilder $builder): Response
 }
 ```
 
+Or stream without staging the file in your storage directory:
+
+```php
+return response()->stream(
+    function () use ($builder) {
+        $builder->buildToStream(fopen('php://output', 'wb'));
+    },
+    200,
+    [
+        'Content-Type'        => 'application/epub+zip',
+        'Content-Disposition' => 'attachment; filename="book.epub"',
+    ],
+);
+```
+
 ### Symfony
 
 ```php
@@ -205,6 +244,23 @@ $output = EpubBuilder::create()
 return new BinaryFileResponse(
     $output->getPath(),
     headers: ['Content-Type' => 'application/epub+zip'],
+);
+```
+
+Streaming variant via `StreamedResponse`:
+
+```php
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+return new StreamedResponse(
+    function () use ($builder) {
+        $builder->buildToStream(fopen('php://output', 'wb'));
+    },
+    200,
+    [
+        'Content-Type'        => 'application/epub+zip',
+        'Content-Disposition' => 'attachment; filename="book.epub"',
+    ],
 );
 ```
 
@@ -418,6 +474,8 @@ Plus selected EPUB 2 features for legacy-reader compatibility (NCX, `<guide>`, `
 | `pageListBuilder(): PageListBuilder` | Internal page-list builder (for custom page-break nodes). |
 | `metadata(): BookMetadata` | Direct access to the metadata object. |
 | `build(?string $path = null): EpubOutput` | Validate, render, and write the EPUB. |
+| `buildToStream($resource, int $chunkSize = 8192): int` | Build and copy bytes into a writable stream resource; deletes the temp file afterwards. Returns bytes written. |
+| `buildToString(): string` | Build and return the EPUB as a binary string; deletes the temp file afterwards. |
 
 ### `BookMetadata`
 
@@ -448,6 +506,8 @@ All setters return `static` for chaining.
 | `getSize(): int` | File size in bytes. |
 | `getContents(): string` | Raw EPUB bytes. |
 | `download(string $filename = 'book.epub'): never` | Stream as HTTP download (calls `exit`). |
+| `streamTo($resource, int $chunkSize = 8192): int` | Copy the EPUB into any writable stream resource in chunks. Returns bytes written. |
+| `chunks(int $chunkSize = 8192): \Generator` | Yield the EPUB body as a generator of byte chunks. |
 | `delete(): void` | Remove the file. |
 
 ---

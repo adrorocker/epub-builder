@@ -410,4 +410,77 @@ final class EpubBuilderTest extends TestCase
             unlink($imgPath);
         }
     }
+
+    public function testBuildToStreamWritesValidEpubAndCleansTempFile(): void
+    {
+        $sink = fopen('php://memory', 'w+b');
+        self::assertNotFalse($sink);
+
+        $written = EpubBuilder::create()
+            ->setMetadata(fn($m) => $m->title('Streamed')->author('A'))
+            ->addChapter('First', $this->fixture('simple-doc'))
+            ->buildToStream($sink);
+
+        self::assertGreaterThan(0, $written);
+
+        rewind($sink);
+        $bytes = (string) stream_get_contents($sink);
+        fclose($sink);
+
+        // ZIP magic — confirms we got a real EPUB ZIP, not stray bytes.
+        self::assertSame("PK\x03\x04", substr($bytes, 0, 4));
+        self::assertSame($written, strlen($bytes));
+
+        // Internal temp file should be gone.
+        $leftovers = glob(sys_get_temp_dir() . '/epub_*.epub') ?: [];
+        foreach ($leftovers as $leftover) {
+            self::assertFileDoesNotExist($leftover, "buildToStream leaked temp file: {$leftover}");
+        }
+    }
+
+    public function testBuildToStringReturnsEpubBytes(): void
+    {
+        $bytes = EpubBuilder::create()
+            ->setMetadata(fn($m) => $m->title('S')->author('A'))
+            ->addChapter('First', $this->fixture('simple-doc'))
+            ->buildToString();
+
+        self::assertSame("PK\x03\x04", substr($bytes, 0, 4));
+
+        // Round-trip through ZipArchive to confirm it's a valid archive.
+        $tmp = sys_get_temp_dir() . '/epub-build-to-string-' . uniqid() . '.epub';
+        file_put_contents($tmp, $bytes);
+        $this->tempPaths[] = $tmp;
+
+        $zip = new \ZipArchive();
+        self::assertTrue($zip->open($tmp) === true);
+        self::assertNotFalse($zip->statName('mimetype'));
+        self::assertNotFalse($zip->statName('OEBPS/content.opf'));
+        $zip->close();
+    }
+
+    public function testEpubOutputChunksGeneratesCompleteFile(): void
+    {
+        $output = EpubBuilder::create()
+            ->setMetadata(fn($m) => $m->title('C')->author('A'))
+            ->addChapter('First', $this->fixture('simple-doc'))
+            ->build($this->tempPath());
+
+        $assembled = '';
+        foreach ($output->chunks(64) as $chunk) {
+            $assembled .= $chunk;
+        }
+
+        self::assertSame((string) file_get_contents($output->getPath()), $assembled);
+    }
+
+    public function testBuildToStreamRejectsNonResource(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        EpubBuilder::create()
+            ->setMetadata(fn($m) => $m->title('X')->author('A'))
+            ->addChapter('First', $this->fixture('simple-doc'))
+            ->buildToStream('not-a-resource');
+    }
 }
