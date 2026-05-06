@@ -24,8 +24,8 @@ final class TableHeaderNode implements NodeHandlerInterface
     private function buildCellAttrs(array $attrs): string
     {
         $out = '';
-        $colspan = (int) ($attrs['colspan'] ?? 0);
-        $rowspan = (int) ($attrs['rowspan'] ?? 0);
+        $colspan = max(0, min(1000, (int) ($attrs['colspan'] ?? 0)));
+        $rowspan = max(0, min(1000, (int) ($attrs['rowspan'] ?? 0)));
         if ($colspan > 1) {
             $out .= " colspan=\"{$colspan}\"";
         }

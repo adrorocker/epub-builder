@@ -8,6 +8,8 @@ use AdroSoftware\EpubBuilder\Exceptions\AssetException;
 
 final class StyleManager
 {
+    private const MAX_STYLESHEET_BYTES = 5 * 1024 * 1024;
+
     private ?string $customCssPath = null;
     private string $additionalCss = '';
 
@@ -50,6 +52,13 @@ final class StyleManager
         $real = realpath($path);
         if ($real === false || !is_file($real)) {
             throw new AssetException("Custom stylesheet not found: {$path}");
+        }
+
+        $size = filesize($real);
+        if ($size !== false && $size > self::MAX_STYLESHEET_BYTES) {
+            throw new AssetException(
+                "Custom stylesheet exceeds " . self::MAX_STYLESHEET_BYTES . " bytes: {$path}"
+            );
         }
 
         return $real;

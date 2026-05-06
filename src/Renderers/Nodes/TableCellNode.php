@@ -24,8 +24,11 @@ final class TableCellNode implements NodeHandlerInterface
     private function buildCellAttrs(array $attrs): string
     {
         $out = '';
-        $colspan = (int) ($attrs['colspan'] ?? 0);
-        $rowspan = (int) ($attrs['rowspan'] ?? 0);
+        // Cap at 1000 — well above any sane table dimension. Without this,
+        // hostile Tiptap JSON can emit colspan="2147483647" and force the
+        // reader to allocate billions of cells.
+        $colspan = max(0, min(1000, (int) ($attrs['colspan'] ?? 0)));
+        $rowspan = max(0, min(1000, (int) ($attrs['rowspan'] ?? 0)));
         if ($colspan > 1) {
             $out .= " colspan=\"{$colspan}\"";
         }
