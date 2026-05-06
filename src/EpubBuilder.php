@@ -212,7 +212,7 @@ final class EpubBuilder
             );
         }
 
-        $outputPath ??= sys_get_temp_dir() . '/' . uniqid('epub_', true) . '.epub';
+        $outputPath ??= sys_get_temp_dir() . '/epub_' . bin2hex(random_bytes(16)) . '.epub';
 
         $packageBuilder = new PackageBuilder(
             metadata: $this->metadata,

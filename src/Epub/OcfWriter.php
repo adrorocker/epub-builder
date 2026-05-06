@@ -189,11 +189,12 @@ final class OcfWriter
         }
         $zip->close();
 
-        $tmp = $outputPath . '.tmp';
+        $tmp = $outputPath . '.' . bin2hex(random_bytes(8)) . '.tmp';
         $handle = fopen($tmp, 'wb');
         if ($handle === false) {
             throw new AssetException("Failed to open temp file for zip rewrite: {$tmp}");
         }
+        @chmod($tmp, 0o600);
 
         // Write mimetype as a stored entry manually.
         $mimetype = 'application/epub+zip';
@@ -247,10 +248,7 @@ final class OcfWriter
         fclose($handle);
 
         // Write the rest of the entries with ZipArchive into a separate scratch file
-        $scratch = $outputPath . '.scratch';
-        if (file_exists($scratch)) {
-            unlink($scratch);
-        }
+        $scratch = $outputPath . '.' . bin2hex(random_bytes(8)) . '.scratch';
         $scratchZip = new \ZipArchive();
         if ($scratchZip->open($scratch, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
             throw new AssetException("Failed to create scratch zip: {$scratch}");
@@ -259,6 +257,7 @@ final class OcfWriter
             $scratchZip->addFromString($entry['name'], $entry['data']);
         }
         $scratchZip->close();
+        @chmod($scratch, 0o600);
 
         // Re-read scratch file and append its local headers + bodies to our output,
         // then build a combined central directory.
