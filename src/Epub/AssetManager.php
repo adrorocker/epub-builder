@@ -68,9 +68,7 @@ final class AssetManager
             throw new AssetException("Unsupported or missing image extension for src \"{$src}\".");
         }
 
-        if (!$remote && !is_file($src)) {
-            throw new AssetException("Image file not found: {$src}");
-        }
+        $localPath = $remote ? $src : $this->canonicalLocalPath($src, 'image');
 
         $hash = substr(md5($src), 0, 12);
         $filename = "img-{$hash}.{$extension}";
@@ -80,7 +78,7 @@ final class AssetManager
             'id'        => $id,
             'filename'  => $filename,
             'epubPath'  => "OEBPS/images/{$filename}",
-            'localPath' => $src,
+            'localPath' => $localPath,
             'mediaType' => self::IMAGE_MEDIA_TYPES[$extension],
             'remote'    => $remote,
         ];
@@ -101,16 +99,14 @@ final class AssetManager
             throw new AssetException("Unsupported or missing image extension for cover src \"{$src}\".");
         }
 
-        if (!$remote && !is_file($src)) {
-            throw new AssetException("Cover image file not found: {$src}");
-        }
+        $localPath = $remote ? $src : $this->canonicalLocalPath($src, 'cover image');
 
         $filename = "cover.{$extension}";
         $this->images[$src] = [
             'id'        => 'cover-image',
             'filename'  => $filename,
             'epubPath'  => "OEBPS/images/{$filename}",
-            'localPath' => $src,
+            'localPath' => $localPath,
             'mediaType' => self::IMAGE_MEDIA_TYPES[$extension],
             'remote'    => $remote,
         ];
@@ -124,9 +120,7 @@ final class AssetManager
             return "../fonts/{$this->fonts[$localPath]['filename']}";
         }
 
-        if (!is_file($localPath)) {
-            throw new AssetException("Font file not found: {$localPath}");
-        }
+        $resolved = $this->canonicalLocalPath($localPath, 'font');
 
         $extension = strtolower($this->extractExtension($localPath));
         if ($extension === '' || !isset(self::FONT_MEDIA_TYPES[$extension])) {
@@ -141,7 +135,7 @@ final class AssetManager
             'id'        => $id,
             'filename'  => $filename,
             'epubPath'  => "OEBPS/fonts/{$filename}",
-            'localPath' => $localPath,
+            'localPath' => $resolved,
             'mediaType' => self::FONT_MEDIA_TYPES[$extension],
             'remote'    => false,
         ];
@@ -227,6 +221,27 @@ final class AssetManager
     private function isRemote(string $src): bool
     {
         return str_starts_with($src, 'http://') || str_starts_with($src, 'https://');
+    }
+
+    /**
+     * Resolves a caller-supplied local file path to its canonical form
+     * and rejects PHP stream wrappers other than plain filesystem paths
+     * (phar://, php://, data://, expect://, …) which are not legitimate
+     * sources for embedded EPUB assets and would otherwise expand the
+     * attack surface for whatever ingests user-controlled paths.
+     */
+    private function canonicalLocalPath(string $path, string $kind): string
+    {
+        if (preg_match('#^[a-z][a-z0-9+.\-]*://#i', $path)) {
+            throw new AssetException("Disallowed scheme in {$kind} path: {$path}");
+        }
+
+        $real = realpath($path);
+        if ($real === false || !is_file($real)) {
+            throw new AssetException(ucfirst($kind) . " file not found: {$path}");
+        }
+
+        return $real;
     }
 
     /**

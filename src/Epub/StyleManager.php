@@ -32,16 +32,27 @@ final class StyleManager
     {
         $base = $this->defaultCss();
         if ($this->customCssPath !== null) {
-            if (!is_file($this->customCssPath)) {
-                throw new AssetException("Custom stylesheet not found: {$this->customCssPath}");
-            }
-            $base = (string) file_get_contents($this->customCssPath);
+            $base = (string) file_get_contents($this->resolveCustomCssPath($this->customCssPath));
         }
 
         if ($this->additionalCss === '') {
             return $base;
         }
         return $base . "\n" . $this->additionalCss;
+    }
+
+    private function resolveCustomCssPath(string $path): string
+    {
+        if (preg_match('#^[a-z][a-z0-9+.\-]*://#i', $path)) {
+            throw new AssetException("Disallowed scheme in stylesheet path: {$path}");
+        }
+
+        $real = realpath($path);
+        if ($real === false || !is_file($real)) {
+            throw new AssetException("Custom stylesheet not found: {$path}");
+        }
+
+        return $real;
     }
 
     public function writeToZip(\ZipArchive $zip): void
