@@ -1,5 +1,7 @@
 # adrorocker/epub-builder
 
+[![tests](https://github.com/adrorocker/epub-builder/actions/workflows/tests.yml/badge.svg)](https://github.com/adrorocker/epub-builder/actions/workflows/tests.yml)
+
 Convert Tiptap JSON documents into valid **EPUB 3.3** files. Framework-agnostic, zero runtime dependencies, with an injectable renderer interface so you can plug in your own Tiptap-to-XHTML logic.
 
 - **Spec-conformant**: passes the [W3C reference validator (EPUBCheck 5.x)](https://github.com/w3c/epubcheck) with 0 errors / 0 warnings.
