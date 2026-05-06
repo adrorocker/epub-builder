@@ -1,4 +1,4 @@
-# epub/builder
+# adrorocker/epub-builder
 
 Convert Tiptap JSON documents into valid **EPUB 3.3** files. Framework-agnostic, zero runtime dependencies, with an injectable renderer interface so you can plug in your own Tiptap-to-XHTML logic.
 
@@ -12,7 +12,7 @@ Convert Tiptap JSON documents into valid **EPUB 3.3** files. Framework-agnostic,
 ## Installation
 
 ```bash
-composer require epub/builder
+composer require adrorocker/epub-builder
 ```
 
 **Requirements**: PHP 8.1+, `ext-zip`, `ext-dom`.
