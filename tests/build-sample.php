@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use Epub\Builder\EpubBuilder;
-use Epub\Builder\Examples\UnsplashImageHandler;
-use Epub\Builder\Renderers\DefaultTiptapRenderer;
+use AdroSoftware\EpubBuilder\EpubBuilder;
+use AdroSoftware\EpubBuilder\Examples\UnsplashImageHandler;
+use AdroSoftware\EpubBuilder\Renderers\DefaultTiptapRenderer;
 
 $poem = json_decode((string) file_get_contents(__DIR__ . '/Fixtures/poem-1.json'), true);
 

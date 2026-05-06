@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers\Nodes;
 
-use Epub\Builder\Renderers\MarkRegistry;
-use Epub\Builder\Renderers\Marks\BoldMark;
-use Epub\Builder\Renderers\Marks\ItalicMark;
-use Epub\Builder\Renderers\Marks\LinkMark;
-use Epub\Builder\Renderers\Nodes\TextNode;
+use AdroSoftware\EpubBuilder\Renderers\MarkRegistry;
+use AdroSoftware\EpubBuilder\Renderers\Marks\BoldMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\ItalicMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\LinkMark;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TextNode;
 use PHPUnit\Framework\TestCase;
 
 final class TextNodeTest extends TestCase

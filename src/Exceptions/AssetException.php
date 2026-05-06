@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Exceptions;
+namespace AdroSoftware\EpubBuilder\Exceptions;
 
 final class AssetException extends \RuntimeException
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Contracts;
+namespace AdroSoftware\EpubBuilder\Contracts;
 
 interface ContentRendererInterface
 {

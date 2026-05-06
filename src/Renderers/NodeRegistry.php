@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers;
+namespace AdroSoftware\EpubBuilder\Renderers;
 
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Exceptions\RenderException;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Exceptions\RenderException;
 
 final class NodeRegistry
 {

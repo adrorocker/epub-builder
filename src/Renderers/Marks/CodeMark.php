@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers\Marks;
+namespace AdroSoftware\EpubBuilder\Renderers\Marks;
 
-use Epub\Builder\Contracts\MarkHandlerInterface;
+use AdroSoftware\EpubBuilder\Contracts\MarkHandlerInterface;
 
 final class CodeMark implements MarkHandlerInterface
 {

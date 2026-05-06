@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Book;
+namespace AdroSoftware\EpubBuilder\Tests\Book;
 
-use Epub\Builder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
 use PHPUnit\Framework\TestCase;
 
 final class TocBuilderTest extends TestCase

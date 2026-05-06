@@ -2,41 +2,41 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers;
+namespace AdroSoftware\EpubBuilder\Renderers;
 
-use Epub\Builder\Book\PageListBuilder;
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Contracts\ContentRendererInterface;
-use Epub\Builder\Contracts\MarkHandlerInterface;
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Epub\AssetManager;
-use Epub\Builder\Exceptions\RenderException;
-use Epub\Builder\Renderers\Marks\BoldMark;
-use Epub\Builder\Renderers\Marks\CodeMark;
-use Epub\Builder\Renderers\Marks\HighlightMark;
-use Epub\Builder\Renderers\Marks\ItalicMark;
-use Epub\Builder\Renderers\Marks\LinkMark;
-use Epub\Builder\Renderers\Marks\StrikeMark;
-use Epub\Builder\Renderers\Marks\SubscriptMark;
-use Epub\Builder\Renderers\Marks\SuperscriptMark;
-use Epub\Builder\Renderers\Marks\UnderlineMark;
-use Epub\Builder\Renderers\Nodes\BlockquoteNode;
-use Epub\Builder\Renderers\Nodes\BulletListNode;
-use Epub\Builder\Renderers\Nodes\CodeBlockNode;
-use Epub\Builder\Renderers\Nodes\DocNode;
-use Epub\Builder\Renderers\Nodes\HardBreakNode;
-use Epub\Builder\Renderers\Nodes\HeadingNode;
-use Epub\Builder\Renderers\Nodes\HorizontalRuleNode;
-use Epub\Builder\Renderers\Nodes\ImageNode;
-use Epub\Builder\Renderers\Nodes\ListItemNode;
-use Epub\Builder\Renderers\Nodes\OrderedListNode;
-use Epub\Builder\Renderers\Nodes\PageBreakNode;
-use Epub\Builder\Renderers\Nodes\ParagraphNode;
-use Epub\Builder\Renderers\Nodes\TableCellNode;
-use Epub\Builder\Renderers\Nodes\TableHeaderNode;
-use Epub\Builder\Renderers\Nodes\TableNode;
-use Epub\Builder\Renderers\Nodes\TableRowNode;
-use Epub\Builder\Renderers\Nodes\TextNode;
+use AdroSoftware\EpubBuilder\Book\PageListBuilder;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Contracts\ContentRendererInterface;
+use AdroSoftware\EpubBuilder\Contracts\MarkHandlerInterface;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Exceptions\RenderException;
+use AdroSoftware\EpubBuilder\Renderers\Marks\BoldMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\CodeMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\HighlightMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\ItalicMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\LinkMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\StrikeMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\SubscriptMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\SuperscriptMark;
+use AdroSoftware\EpubBuilder\Renderers\Marks\UnderlineMark;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\BlockquoteNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\BulletListNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\CodeBlockNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\DocNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\HardBreakNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\HeadingNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\HorizontalRuleNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\ImageNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\ListItemNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\OrderedListNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\PageBreakNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\ParagraphNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableCellNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableHeaderNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableRowNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TextNode;
 
 final class DefaultTiptapRenderer implements ContentRendererInterface
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Book;
+namespace AdroSoftware\EpubBuilder\Book;
 
 final class Chapter
 {

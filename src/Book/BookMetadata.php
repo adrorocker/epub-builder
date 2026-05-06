@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Book;
+namespace AdroSoftware\EpubBuilder\Book;
 
-use Epub\Builder\Contracts\BookMetadataInterface;
+use AdroSoftware\EpubBuilder\Contracts\BookMetadataInterface;
 
 final class BookMetadata implements BookMetadataInterface
 {

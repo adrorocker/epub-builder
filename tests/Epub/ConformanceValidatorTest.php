@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Epub;
+namespace AdroSoftware\EpubBuilder\Tests\Epub;
 
-use Epub\Builder\Book\BookMetadata;
-use Epub\Builder\Book\Chapter;
-use Epub\Builder\Epub\ConformanceValidator;
-use Epub\Builder\Exceptions\ConformanceException;
+use AdroSoftware\EpubBuilder\Book\BookMetadata;
+use AdroSoftware\EpubBuilder\Book\Chapter;
+use AdroSoftware\EpubBuilder\Epub\ConformanceValidator;
+use AdroSoftware\EpubBuilder\Exceptions\ConformanceException;
 use PHPUnit\Framework\TestCase;
 
 final class ConformanceValidatorTest extends TestCase

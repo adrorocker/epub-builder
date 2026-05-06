@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers\Nodes;
 
-use Epub\Builder\Epub\AssetManager;
-use Epub\Builder\Exceptions\AssetException;
-use Epub\Builder\Renderers\Nodes\ImageNode;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Exceptions\AssetException;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\ImageNode;
 use PHPUnit\Framework\TestCase;
 
 final class ImageNodeTest extends TestCase

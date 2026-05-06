@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Epub;
+namespace AdroSoftware\EpubBuilder\Epub;
 
-use Epub\Builder\Book\Chapter;
-use Epub\Builder\Book\LandmarksNav;
-use Epub\Builder\Book\NcxBuilder;
-use Epub\Builder\Book\PageListBuilder;
-use Epub\Builder\Book\PageListNav;
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Contracts\BookMetadataInterface;
-use Epub\Builder\Exceptions\AssetException;
+use AdroSoftware\EpubBuilder\Book\Chapter;
+use AdroSoftware\EpubBuilder\Book\LandmarksNav;
+use AdroSoftware\EpubBuilder\Book\NcxBuilder;
+use AdroSoftware\EpubBuilder\Book\PageListBuilder;
+use AdroSoftware\EpubBuilder\Book\PageListNav;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Contracts\BookMetadataInterface;
+use AdroSoftware\EpubBuilder\Exceptions\AssetException;
 
 final class OcfWriter
 {

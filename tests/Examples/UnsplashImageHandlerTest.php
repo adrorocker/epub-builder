@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Examples;
+namespace AdroSoftware\EpubBuilder\Tests\Examples;
 
-use Epub\Builder\Book\PageListBuilder;
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Epub\AssetManager;
-use Epub\Builder\Examples\UnsplashImageHandler;
-use Epub\Builder\Renderers\DefaultTiptapRenderer;
+use AdroSoftware\EpubBuilder\Book\PageListBuilder;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Examples\UnsplashImageHandler;
+use AdroSoftware\EpubBuilder\Renderers\DefaultTiptapRenderer;
 use PHPUnit\Framework\TestCase;
 
 final class UnsplashImageHandlerTest extends TestCase

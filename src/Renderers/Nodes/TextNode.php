@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Renderers\Nodes;
 
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Renderers\MarkRegistry;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Renderers\MarkRegistry;
 
 final class TextNode implements NodeHandlerInterface
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests;
+namespace AdroSoftware\EpubBuilder\Tests;
 
-use Epub\Builder\Contracts\ContentRendererInterface;
-use Epub\Builder\EpubBuilder;
-use Epub\Builder\Exceptions\ConformanceException;
+use AdroSoftware\EpubBuilder\Contracts\ContentRendererInterface;
+use AdroSoftware\EpubBuilder\EpubBuilder;
+use AdroSoftware\EpubBuilder\Exceptions\ConformanceException;
 use PHPUnit\Framework\TestCase;
 
 final class EpubBuilderTest extends TestCase

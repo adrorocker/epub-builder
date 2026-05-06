@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers\Nodes;
 
-use Epub\Builder\Renderers\Nodes\TableCellNode;
-use Epub\Builder\Renderers\Nodes\TableHeaderNode;
-use Epub\Builder\Renderers\Nodes\TableNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableCellNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableHeaderNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\TableNode;
 use PHPUnit\Framework\TestCase;
 
 final class TableNodeTest extends TestCase

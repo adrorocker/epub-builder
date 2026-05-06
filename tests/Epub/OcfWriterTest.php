@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Epub;
+namespace AdroSoftware\EpubBuilder\Tests\Epub;
 
-use Epub\Builder\EpubBuilder;
+use AdroSoftware\EpubBuilder\EpubBuilder;
 use PHPUnit\Framework\TestCase;
 
 final class OcfWriterTest extends TestCase

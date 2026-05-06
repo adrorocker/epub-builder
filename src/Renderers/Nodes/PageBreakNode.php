@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Renderers\Nodes;
 
-use Epub\Builder\Book\PageListBuilder;
-use Epub\Builder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Book\PageListBuilder;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
 
 final class PageBreakNode implements NodeHandlerInterface
 {

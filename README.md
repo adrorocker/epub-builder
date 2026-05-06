@@ -24,7 +24,7 @@ composer require epub/builder
 ```php
 <?php
 
-use Epub\Builder\EpubBuilder;
+use AdroSoftware\EpubBuilder\EpubBuilder;
 
 $poemJson = json_decode(file_get_contents('poem.json'), true);
 
@@ -176,7 +176,7 @@ If you don't pass a path to `build()`, it writes to `sys_get_temp_dir()` with a 
 ### Laravel
 
 ```php
-use Epub\Builder\EpubBuilder;
+use AdroSoftware\EpubBuilder\EpubBuilder;
 use Illuminate\Http\Response;
 
 public function downloadEpub(EpubBuilder $builder): Response
@@ -221,8 +221,8 @@ The default renderer ships handlers for the standard Tiptap node and mark set:
 Unknown nodes are silently dropped (so editors emitting custom node types like `unsplashImage`, `callout`, `embed` don't crash builds). To opt in to rendering a custom node, write a `NodeHandlerInterface` and register it:
 
 ```php
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Renderers\DefaultTiptapRenderer;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Renderers\DefaultTiptapRenderer;
 
 final class CalloutHandler implements NodeHandlerInterface
 {
@@ -248,8 +248,8 @@ Now `{"type": "callout", "attrs": {"type": "warning"}, "content": [...]}` render
 If your custom node has remote or local image references, register them with the `AssetManager` so they're embedded in the EPUB:
 
 ```php
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
 
 final class UnsplashImageHandler implements NodeHandlerInterface
 {
@@ -289,7 +289,7 @@ $renderer->override('image', new MyCdnImageHandler($builder->assetManager()));
 Same pattern via `MarkHandlerInterface`:
 
 ```php
-use Epub\Builder\Contracts\MarkHandlerInterface;
+use AdroSoftware\EpubBuilder\Contracts\MarkHandlerInterface;
 
 final class SmallCapsMark implements MarkHandlerInterface
 {
@@ -309,7 +309,7 @@ $renderer->registerMark('smallCaps', new SmallCapsMark());
 If you'd rather not use the default renderer at all — for example, you have an existing Tiptap-to-HTML pipeline you want to wrap — implement `ContentRendererInterface`:
 
 ```php
-use Epub\Builder\Contracts\ContentRendererInterface;
+use AdroSoftware\EpubBuilder\Contracts\ContentRendererInterface;
 
 final class MyRenderer implements ContentRendererInterface
 {

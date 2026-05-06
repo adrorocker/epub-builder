@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Book;
+namespace AdroSoftware\EpubBuilder\Tests\Book;
 
-use Epub\Builder\Book\BookMetadata;
+use AdroSoftware\EpubBuilder\Book\BookMetadata;
 use PHPUnit\Framework\TestCase;
 
 final class BookMetadataTest extends TestCase

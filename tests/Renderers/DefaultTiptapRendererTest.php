@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers;
 
-use Epub\Builder\Book\PageListBuilder;
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Epub\AssetManager;
-use Epub\Builder\Renderers\DefaultTiptapRenderer;
+use AdroSoftware\EpubBuilder\Book\PageListBuilder;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Renderers\DefaultTiptapRenderer;
 use PHPUnit\Framework\TestCase;
 
 final class DefaultTiptapRendererTest extends TestCase

@@ -1,5 +1,5 @@
 {
-  "name": "epub/builder",
+  "name": "adrorocker/epub-builder",
   "description": "Convert Tiptap JSON to valid EPUB 3.3 files with an injectable renderer interface",
   "type": "library",
   "license": "MIT",
@@ -14,13 +14,13 @@
   },
   "autoload": {
     "psr-4": {
-      "Epub\\Builder\\": "src/"
+      "AdroSoftware\\EpubBuilder\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Epub\\Builder\\Tests\\": "tests/",
-      "Epub\\Builder\\Examples\\": "examples/"
+      "AdroSoftware\\EpubBuilder\\Tests\\": "tests/",
+      "AdroSoftware\\EpubBuilder\\Examples\\": "examples/"
     }
   },
   "config": {

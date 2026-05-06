@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Examples;
+namespace AdroSoftware\EpubBuilder\Examples;
 
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
 
 /**
  * Example custom NodeHandler for the `unsplashImage` Tiptap node produced by the

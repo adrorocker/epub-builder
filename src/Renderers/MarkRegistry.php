@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers;
+namespace AdroSoftware\EpubBuilder\Renderers;
 
-use Epub\Builder\Contracts\MarkHandlerInterface;
+use AdroSoftware\EpubBuilder\Contracts\MarkHandlerInterface;
 
 final class MarkRegistry
 {

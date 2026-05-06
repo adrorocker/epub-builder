@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers\Nodes;
 
-use Epub\Builder\Renderers\Nodes\ParagraphNode;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\ParagraphNode;
 use PHPUnit\Framework\TestCase;
 
 final class ParagraphNodeTest extends TestCase

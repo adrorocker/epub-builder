@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder;
+namespace AdroSoftware\EpubBuilder;
 
-use Epub\Builder\Book\BookMetadata;
-use Epub\Builder\Book\Chapter;
-use Epub\Builder\Book\CoverPageBuilder;
-use Epub\Builder\Book\LandmarksNav;
-use Epub\Builder\Book\NcxBuilder;
-use Epub\Builder\Book\PageListBuilder;
-use Epub\Builder\Book\PageListNav;
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Contracts\ContentRendererInterface;
-use Epub\Builder\Epub\AssetManager;
-use Epub\Builder\Epub\ConformanceValidator;
-use Epub\Builder\Epub\OcfWriter;
-use Epub\Builder\Epub\PackageBuilder;
-use Epub\Builder\Epub\StyleManager;
-use Epub\Builder\Epub\XhtmlWrapper;
-use Epub\Builder\Output\EpubOutput;
-use Epub\Builder\Renderers\DefaultTiptapRenderer;
+use AdroSoftware\EpubBuilder\Book\BookMetadata;
+use AdroSoftware\EpubBuilder\Book\Chapter;
+use AdroSoftware\EpubBuilder\Book\CoverPageBuilder;
+use AdroSoftware\EpubBuilder\Book\LandmarksNav;
+use AdroSoftware\EpubBuilder\Book\NcxBuilder;
+use AdroSoftware\EpubBuilder\Book\PageListBuilder;
+use AdroSoftware\EpubBuilder\Book\PageListNav;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Contracts\ContentRendererInterface;
+use AdroSoftware\EpubBuilder\Epub\AssetManager;
+use AdroSoftware\EpubBuilder\Epub\ConformanceValidator;
+use AdroSoftware\EpubBuilder\Epub\OcfWriter;
+use AdroSoftware\EpubBuilder\Epub\PackageBuilder;
+use AdroSoftware\EpubBuilder\Epub\StyleManager;
+use AdroSoftware\EpubBuilder\Epub\XhtmlWrapper;
+use AdroSoftware\EpubBuilder\Output\EpubOutput;
+use AdroSoftware\EpubBuilder\Renderers\DefaultTiptapRenderer;
 
 final class EpubBuilder
 {

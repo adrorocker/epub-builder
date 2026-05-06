@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Renderers\Nodes;
 
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
 
 final class HeadingNode implements NodeHandlerInterface
 {

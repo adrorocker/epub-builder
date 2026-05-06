@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Epub;
+namespace AdroSoftware\EpubBuilder\Epub;
 
-use Epub\Builder\Book\Chapter;
-use Epub\Builder\Contracts\BookMetadataInterface;
-use Epub\Builder\Exceptions\ConformanceException;
+use AdroSoftware\EpubBuilder\Book\Chapter;
+use AdroSoftware\EpubBuilder\Contracts\BookMetadataInterface;
+use AdroSoftware\EpubBuilder\Exceptions\ConformanceException;
 
 final class ConformanceValidator
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Epub;
+namespace AdroSoftware\EpubBuilder\Epub;
 
 final class XhtmlWrapper
 {

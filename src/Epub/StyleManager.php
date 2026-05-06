@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Epub;
+namespace AdroSoftware\EpubBuilder\Epub;
 
-use Epub\Builder\Exceptions\AssetException;
+use AdroSoftware\EpubBuilder\Exceptions\AssetException;
 
 final class StyleManager
 {

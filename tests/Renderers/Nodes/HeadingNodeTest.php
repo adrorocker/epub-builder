@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers\Nodes;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers\Nodes;
 
-use Epub\Builder\Book\TocBuilder;
-use Epub\Builder\Renderers\Nodes\HeadingNode;
+use AdroSoftware\EpubBuilder\Book\TocBuilder;
+use AdroSoftware\EpubBuilder\Renderers\Nodes\HeadingNode;
 use PHPUnit\Framework\TestCase;
 
 final class HeadingNodeTest extends TestCase

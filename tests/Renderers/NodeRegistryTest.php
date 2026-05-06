@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Epub\Builder\Tests\Renderers;
+namespace AdroSoftware\EpubBuilder\Tests\Renderers;
 
-use Epub\Builder\Contracts\NodeHandlerInterface;
-use Epub\Builder\Exceptions\RenderException;
-use Epub\Builder\Renderers\NodeRegistry;
+use AdroSoftware\EpubBuilder\Contracts\NodeHandlerInterface;
+use AdroSoftware\EpubBuilder\Exceptions\RenderException;
+use AdroSoftware\EpubBuilder\Renderers\NodeRegistry;
 use PHPUnit\Framework\TestCase;
 
 final class NodeRegistryTest extends TestCase
