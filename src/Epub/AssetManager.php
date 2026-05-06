@@ -70,7 +70,7 @@ final class AssetManager
 
         $localPath = $remote ? $src : $this->canonicalLocalPath($src, 'image');
 
-        $hash = substr(md5($src), 0, 12);
+        $hash = substr(hash('sha256', $src), 0, 16);
         $filename = "img-{$hash}.{$extension}";
         $id = "img-{$hash}";
 
@@ -127,7 +127,7 @@ final class AssetManager
             throw new AssetException("Unsupported font extension: {$localPath}");
         }
 
-        $hash = substr(md5($localPath), 0, 12);
+        $hash = substr(hash('sha256', $localPath), 0, 16);
         $filename = "font-{$hash}.{$extension}";
         $id = "font-{$hash}";
 
