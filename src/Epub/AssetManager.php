@@ -215,10 +215,7 @@ final class AssetManager
     private function writeAsset(\ZipArchive $zip, array $entry): void
     {
         if ($entry['remote']) {
-            $contents = @file_get_contents($entry['localPath']);
-            if ($contents === false) {
-                throw new AssetException("Failed to download remote asset: {$entry['localPath']}");
-            }
+            $contents = $this->fetchRemote($entry['localPath']);
             $zip->addFromString($entry['epubPath'], $contents);
         } else {
             if (!$zip->addFile($entry['localPath'], $entry['epubPath'])) {
@@ -230,6 +227,71 @@ final class AssetManager
     private function isRemote(string $src): bool
     {
         return str_starts_with($src, 'http://') || str_starts_with($src, 'https://');
+    }
+
+    /**
+     * Fetches a remote asset with SSRF guards: scheme allowlist, refusal of
+     * literal loopback / private / reserved IPs, a best-effort hostname
+     * resolution check, and a hard request timeout. This is defense in
+     * depth — callers should still vet untrusted URLs before passing them
+     * in (DNS rebinding can defeat any pre-fetch resolution check).
+     */
+    private function fetchRemote(string $url): string
+    {
+        $parts = parse_url($url);
+        if ($parts === false || !isset($parts['scheme'], $parts['host'])) {
+            throw new AssetException("Invalid remote asset URL: {$url}");
+        }
+
+        $scheme = strtolower($parts['scheme']);
+        if ($scheme !== 'https' && $scheme !== 'http') {
+            throw new AssetException("Disallowed scheme for remote asset: {$url}");
+        }
+
+        $host = $parts['host'];
+        $candidates = $this->resolveHostIps($host);
+        foreach ($candidates as $ip) {
+            if ($this->isBlockedIp($ip)) {
+                throw new AssetException("Refusing to fetch from non-public address: {$url}");
+            }
+        }
+
+        $context = stream_context_create([
+            'http'  => ['timeout' => 10, 'follow_location' => 0, 'max_redirects' => 0],
+            'https' => ['timeout' => 10, 'follow_location' => 0, 'max_redirects' => 0],
+        ]);
+
+        $contents = @file_get_contents($url, false, $context);
+        if ($contents === false) {
+            $err = error_get_last()['message'] ?? 'unknown error';
+            throw new AssetException("Failed to download remote asset: {$url} ({$err})");
+        }
+        return $contents;
+    }
+
+    /**
+     * @return string[]
+     */
+    private function resolveHostIps(string $host): array
+    {
+        if (filter_var($host, FILTER_VALIDATE_IP)) {
+            return [$host];
+        }
+        $ips = @gethostbynamel($host);
+        return is_array($ips) ? $ips : [];
+    }
+
+    private function isBlockedIp(string $ip): bool
+    {
+        // FILTER_FLAG_NO_PRIV_RANGE rejects RFC1918 + ULA; FILTER_FLAG_NO_RES_RANGE
+        // rejects loopback, link-local, multicast, broadcast and other reserved
+        // ranges. filter_var returns false when the IP fails these — meaning
+        // the address is in a blocked range.
+        return !filter_var(
+            $ip,
+            FILTER_VALIDATE_IP,
+            FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+        );
     }
 
     private function extractExtension(string $src): string
